@@ -1,0 +1,230 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    background: white;
+    width: 460px;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
+    animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.modal label {
+    display: block;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus {
+    border-color: #6366f1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+}
+
+.modal textarea {
+    resize: none;
+    min-height: 80px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.actions button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.actions button:first-child {
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: white;
+}
+
+.actions button:first-child:hover {
+    box-shadow: 0 10px 20px rgba(79, 70, 229, .3);
+}
+
+.actions button:last-child {
+    background: #e5e7eb;
+}
+
+.actions button:last-child:hover {
+    background: #d1d5db;
+}
+
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, .35);
+    animation: slideIn .4s ease;
+    z-index: 2000;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* --- Mobile adjustments --- */
+/* --- Mobile adjustments --- */
+/* --- Mobile --- */
+@media (max-width: 500px) {
+    .modal {
+        max-width: 100%;
+        /* fill screen width on mobile */
+        padding: 15px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .actions button {
+        width: 100%;
+        /* buttons full width */
+    }
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    /* shorthand for top:0; bottom:0; left:0; right:0 */
+    background: rgba(0, 0, 0, 0.45);
+    /* semi-transparent overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    padding: 10px;
+    /* default padding for small spacing on mobile */
+    overflow-y: auto;
+    /* allow scrolling if modal is taller than viewport */
+}
+
+/* --- Extra small phones (≤360px) --- */
+@media (max-width: 360px) {
+    .modal-backdrop {
+        padding: 5px;
+        backdrop-filter: blur(2px);
+        /* lighter blur for low-end devices */
+        align-items: flex-start;
+        /* align modal to top for small screens */
+    }
+}
+
+/* --- Small phones (361px – 480px) --- */
+@media (min-width: 361px) and (max-width: 480px) {
+    .modal-backdrop {
+        padding: 8px;
+        backdrop-filter: blur(3px);
+        align-items: flex-start;
+        /* start alignment gives more vertical space */
+    }
+}
+
+/* --- Medium phones (481px – 600px) --- */
+@media (min-width: 481px) and (max-width: 600px) {
+    .modal-backdrop {
+        padding: 10px;
+        backdrop-filter: blur(3.5px);
+        align-items: center;
+        /* center modal vertically */
+    }
+}
+
+/* --- Tablets (601px – 768px) --- */
+@media (min-width: 601px) and (max-width: 768px) {
+    .modal-backdrop {
+        padding: 15px;
+        backdrop-filter: blur(4px);
+        align-items: center;
+    }
+}
+
+/* --- Laptops/Desktops (>768px) --- */
+@media (min-width: 769px) {
+    .modal-backdrop {
+        padding: 20px;
+        backdrop-filter: blur(4px);
+        align-items: center;
+    }
+}

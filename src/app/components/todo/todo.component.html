@@ -1,0 +1,60 @@
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="left-buttons">
+    <button class="btn" (click)="openNew()">+ New Task</button>
+    <button class="refresh-btn" (click)="loadTasks()">Refresh</button>
+  </div>
+
+  <div class="right-search">
+    <input type="text" placeholder="Search by name, status or priority..." [(ngModel)]="searchText"
+      (input)="applyFilter()">
+    <button *ngIf="searchText" class="clear-btn" (click)="searchText=''; applyFilter()">×</button>
+  </div>
+</div>
+<!-- Table -->
+<table class="table">
+  <tr>
+    <th>Assigned To</th>
+    <th>Status</th>
+    <th>Due Date</th>
+    <th>Priority</th>
+    <th>Description</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let t of paginatedTasks">
+    <td>{{ t.assignedTo }}</td>
+    <td>{{ t.status }}</td>
+    <td>{{ t.dueDate | date }}</td>
+    <td>{{ t.priority }}</td>
+    <td>{{ t.description }}</td>
+    <td class="actions-cell">
+      <button class="action-btn edit-btn" (click)="edit(t)" title="Edit">
+        <i class="fa fa-pen"></i>
+      </button>
+
+      <button class="action-btn delete-btn" (click)="openDelete(t)" title="Delete">
+        <i class="fa fa-trash"></i>
+      </button>
+
+    </td>
+  </tr>
+</table>
+<!-- Pagination -->
+<div class="pagination">
+  <span class="total">Total: {{ tasks.length }} records</span>
+  <button (click)="goToFirst()" [disabled]="currentPage === 1">⏮ First</button>
+  <button (click)="prevPage()" [disabled]="currentPage === 1">⬅ Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ➡</button>
+  <button (click)="goToLast()" [disabled]="currentPage === totalPages">Last ⏭</button>
+</div>
+<app-add-edit-tasks [isOpen]="isFormOpen" [formData]="formData" [isEdit]="selectedTask" (save)="save()"
+  (close)="isFormOpen=false">
+</app-add-edit-tasks>
+<app-delete-tasks [isOpen]="isDeleteOpen" (confirm)="confirmDelete()" (cancel)="isDeleteOpen=false">
+</app-delete-tasks>
+
+
+<div class="toast" *ngIf="showAlert">
+  {{ alertMessage }}
+</div>
